@@ -1,0 +1,203 @@
+enum WalletTransactionType {
+  CASH_IN
+  CASH_OUT
+  POST_FEE
+  CASH_OUT_REFUND
+}
+
+enum WalletTransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum WalletCashInStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum CashOutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REJECTED
+  CANCELLED
+}
+
+enum PayoutMethod {
+  BKASH
+  NAGAD
+  ROCKET
+  BANK_TRANSFER
+}
+
+enum CompanyAccountTransactionType {
+  CASH_OUT_COMMISSION
+  COMMISSION_REVERSAL
+}
+
+model Wallet {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  availableBalance  BigInt   @default(0)
+  reservedBalance   BigInt   @default(0)
+  currency          String   @default("BDT")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user         User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  transactions WalletTransaction[]
+  cashIns      WalletCashIn[]
+  cashOuts     CashOutRequest[]
+
+  @@map("wallets")
+}
+
+model WalletTransaction {
+  id               String                    @id @default(uuid())
+  walletId         String
+  type             WalletTransactionType
+  amount           BigInt
+  previousBalance  BigInt
+  newBalance       BigInt
+  status           WalletTransactionStatus   @default(COMPLETED)
+  reference        String?
+  idempotencyKey   String?                   @unique
+  description      String
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Restrict)
+
+  @@index([walletId, createdAt])
+  @@index([reference])
+  @@map("wallet_transactions")
+}
+
+model WalletCashIn {
+  id                     String             @id @default(uuid())
+  userId                 String
+  walletId               String
+  amount                 BigInt
+  provider               String             @default("STRIPE")
+  externalReference      String?            @unique
+  stripeCheckoutSessionId String?           @unique
+  stripeEventId          String?            @unique
+  status                 WalletCashInStatus @default(PENDING)
+  idempotencyKey         String
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  processedAt            DateTime?
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("wallet_cash_ins")
+}
+
+model CashOutRequest {
+  id                       String       @id @default(uuid())
+  userId                   String
+  walletId                 String
+  grossAmount              BigInt
+  commissionRateBps        Int
+  commissionAmount         BigInt
+  netPayoutAmount          BigInt
+  payoutMethod             PayoutMethod
+  payoutAccountCiphertext  String
+  payoutAccountLast4       String
+  status                   CashOutStatus @default(PENDING)
+  providerReference        String?      @unique
+  failureReason            String?
+  idempotencyKey           String
+  createdAt                DateTime     @default(now())
+  updatedAt                DateTime     @updatedAt
+  processedAt              DateTime?
+
+  user                 User                @relation(fields: [userId], references: [id], onDelete: Restrict)
+  wallet               Wallet              @relation(fields: [walletId], references: [id], onDelete: Restrict)
+  companyCommission    CompanyCommission?
+  companyAccountEntries CompanyAccountTransaction[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@map("cash_out_requests")
+}
+
+model CompanyCommission {
+  id               String       @id @default(uuid())
+  cashOutRequestId String       @unique
+  grossAmount      BigInt
+  commissionRateBps Int
+  commissionAmount BigInt
+  currency         String       @default("BDT")
+  status           String       @default("COMPLETED")
+  createdAt        DateTime     @default(now())
+
+  cashOutRequest CashOutRequest @relation(fields: [cashOutRequestId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@map("company_commissions")
+}
+
+model CompanyAccount {
+  id              Int      @id @default(1)
+  balancePoisha   BigInt   @default(0)
+  currency        String   @default("BDT")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  transactions    CompanyAccountTransaction[]
+
+  @@map("company_accounts")
+}
+
+model CompanyAccountTransaction {
+  id                String                         @id @default(uuid())
+  accountId         Int
+  cashOutRequestId  String
+  transactionType   CompanyAccountTransactionType @default(CASH_OUT_COMMISSION)
+  amountPoisha      BigInt
+  previousBalance   BigInt
+  newBalance        BigInt
+  idempotencyKey    String                         @unique
+  description       String
+  createdAt         DateTime                       @default(now())
+
+  account        CompanyAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  cashOutRequest CashOutRequest @relation(fields: [cashOutRequestId], references: [id], onDelete: Restrict)
+
+  @@index([accountId, createdAt])
+  @@map("company_account_transactions")
+}
+
+model WalletCommissionSetting {
+  id                     Int      @id @default(1)
+  commissionRateBps      Int      @default(500)
+  minimumCashOutPoisha   BigInt   @default(10000)
+  maximumCashOutPoisha   BigInt   @default(100000000)
+  paidPostFeePoisha      BigInt   @default(1000)
+  updatedBy              String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@map("wallet_commission_settings")
+}
+
+model WalletAdminAudit {
+  id        String   @id @default(uuid())
+  adminId   String
+  action    String
+  targetId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+
+  @@index([adminId, createdAt])
+  @@index([targetId, createdAt])
+  @@map("wallet_admin_audits")
+}

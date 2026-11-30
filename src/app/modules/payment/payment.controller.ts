@@ -7,6 +7,7 @@ import { paymentService } from "./payment.service";
 import { sendRespose } from "../../shared/sendRequest";
 import status from "http-status";
 import type { IQueryParams } from "../../interface/queryBuilder.interface";
+import { walletService } from "../wallet/wallet.service";
 
 const handleStripeEvent = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
@@ -20,7 +21,10 @@ const handleStripeEvent = catchAsync(async (req: Request, res: Response) => {
       envVars.STRIPE.STRIPE_WEBHOOK_SECRET,
     );
 
-    const data = await paymentService.paymentHandler(event,);
+    const walletEvent = await walletService.applyCashInStripeEvent(event);
+    const data = walletEvent.handled
+      ? walletEvent
+      : await paymentService.paymentHandler(event);
     sendRespose(res, {
       httpStatusCode: status.OK,
       success: true,

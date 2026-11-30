@@ -4,6 +4,7 @@ import { prisma } from "../src/app/lib/prisma";
 import { postService } from "../src/app/modules/post/post.service";
 import { NotificationService } from "../src/app/modules/notification/notification.service";
 import { postUpdateSchema } from "../src/app/modules/post/post.zodvalidation";
+import { walletService } from "../src/app/modules/wallet/wallet.service";
 import { ROLE, POST_STATUS, POST_TYPE, NOTIFICATION_TYPE } from "../src/generated/prisma/enums";
 const restores: (() => void)[] = [];
 function stub<T extends object, K extends keyof T>(target: T, key: K, implementation: (...args: any[]) => any) {
@@ -20,10 +21,11 @@ function notifications() {
   const emit = stub(NotificationService, "emitNotification", () => {});
   return { persist, emit };
 }
-function updateDb(status: POST_STATUS = POST_STATUS.DRAFT) {
-  transaction(); stub(prisma.post, "findFirst", async () => ({ ...post, status }));
+function updateDb(status: POST_STATUS = POST_STATUS.DRAFT, postType: POST_TYPE = POST_TYPE.PAID) {
+  transaction();
   const update = stub(prisma.post, "updateMany", async () => ({ count: 1 }));
-  stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, status })); return update;
+  stub(prisma.post, "findFirst", async () => ({ ...post, status, postType }));
+  stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, status, postType })); return update;
 }
 
 test("status-only updates do not insert defaults or change post ownership", () => {
@@ -49,7 +51,8 @@ test("a user's new post is bound to the session and notifies every active admin 
 });
 
 test("approval through the general update endpoint notifies the owner and preserves paid content", async () => {
-  const update = updateDb(); stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, status: POST_STATUS.APPROVED }));
+  const update = updateDb(); stub(walletService, "chargePaidPostPublishingFee", async () => null);
+  stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, status: POST_STATUS.APPROVED }));
   const { persist } = notifications();
   try {
     await postService.updatePost({ status: POST_STATUS.APPROVED }, post.id, admin);
@@ -62,9 +65,32 @@ test("approval through the general update endpoint notifies the owner and preser
 });
 
 test("admins can approve rejected posts instead of resetting them to draft", async () => {
-  const update = updateDb(POST_STATUS.REJECTED);
+  const update = updateDb(POST_STATUS.REJECTED); stub(walletService, "chargePaidPostPublishingFee", async () => null);
   stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, status: POST_STATUS.APPROVED })); notifications();
   try { await postService.postUpdateByadmin(post.id, POST_STATUS.APPROVED, admin); assert.equal(update.mock.calls[0]?.arguments[0].data.status, "APPROVED"); } finally { restore(); }
+});
+
+test("approving a free post does not charge a paid-post wallet fee", async () => {
+  const update = updateDb(POST_STATUS.DRAFT, POST_TYPE.FREE);
+  const charge = stub(walletService, "chargePaidPostPublishingFee", async () => null);
+  stub(prisma.post, "findUniqueOrThrow", async () => ({ ...post, postType: POST_TYPE.FREE, status: POST_STATUS.APPROVED }));
+  notifications();
+  try {
+    await postService.updatePost({ status: POST_STATUS.APPROVED }, post.id, admin);
+    assert.equal(charge.mock.callCount(), 0);
+    assert.equal(update.mock.callCount(), 1);
+  } finally { restore(); }
+});
+
+test("paid-post approval is rolled back when the publishing fee cannot be charged", async () => {
+  const update = updateDb();
+  stub(walletService, "chargePaidPostPublishingFee", async () => {
+    throw new Error("Insufficient wallet balance");
+  });
+  try {
+    await assert.rejects(postService.updatePost({ status: POST_STATUS.APPROVED }, post.id, admin), /Insufficient wallet balance/);
+    assert.equal(update.mock.callCount(), 0);
+  } finally { restore(); }
 });
 
 test("admin content edits notify the author", async () => {

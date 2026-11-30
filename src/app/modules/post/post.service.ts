@@ -20,6 +20,7 @@ import type { IRequestUser } from "../../interface/IrequestUser.interface";
 import { stripe } from "../../config/stripe.config";
 import { envVars } from "../../config/env.config";
 import { randomUUID } from "crypto";
+import { walletService } from "../wallet/wallet.service";
 
 const createPost = async (payload: IPostInterface, user: IRequestUser) => {
   const { post, notifications } = await prisma.$transaction(async tx => {
@@ -82,6 +83,14 @@ const updatePost = async (payload: IIUpdatePostInterface, postId: string, user: 
     const contentChanged = Object.entries(changes).some(([field, value]) => field !== "status" && value !== undefined && post[field as keyof typeof post] !== value);
     const statusChanged = changes.status !== undefined && changes.status !== post.status;
     if (!contentChanged && !statusChanged) return { updated: post, notifications: [] };
+    if (
+      user.role === ROLE.ADMIN &&
+      statusChanged &&
+      changes.status === POST_STATUS.APPROVED &&
+      post.postType === POST_TYPE.PAID
+    ) {
+      await walletService.chargePaidPostPublishingFee(tx, post.userId, post.id);
+    }
     const writeData = Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== undefined)) as Prisma.PostUncheckedUpdateManyInput;
     const changed = await tx.post.updateMany({ where: { id: postId, updatedAt: post.updatedAt }, data: writeData });
     if (!changed.count) throw new AppError(status.CONFLICT, "Post changed. Please refresh and try again.");

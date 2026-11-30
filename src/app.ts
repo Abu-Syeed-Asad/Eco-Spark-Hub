@@ -23,8 +23,10 @@ app.use(cors({ origin: envVars.FRONTEND_URL, credentials: true }));
 app.use(cookieParser());
 
 app.post(
-  "/webhook",
-  express.raw({ type: "application/json" }), paymentController.handleStripeEvent);
+  ["/webhook", "/webhooks/stripe", "/api/v1/webhooks/stripe"],
+  express.raw({ type: "application/json" }),
+  paymentController.handleStripeEvent,
+);
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

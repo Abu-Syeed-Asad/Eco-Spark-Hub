@@ -36,6 +36,20 @@ interface EnvConfig {
     STRIPE_SECRET_KEY: string;
     STRIPE_WEBHOOK_SECRET: string;
   };
+  BKASH: {
+    BASE_URL?: string | undefined;
+    APP_KEY?: string | undefined;
+    APP_SECRET?: string | undefined;
+    USERNAME?: string | undefined;
+    PASSWORD?: string | undefined;
+    WEBHOOK_SECRET?: string | undefined;
+    SANDBOX_MODE?: boolean | undefined;
+  };
+  AAMARPAY: {
+    BASE_URL?: string | undefined;
+    STORE_ID?: string | undefined;
+    SIGNATURE_KEY?: string | undefined;
+  };
   SUPER_ADMIN_EMAIL: string;
   SUPER_ADMIN_PASSWORD: string;
 }
@@ -114,6 +128,21 @@ const loadEnvVariables = (): EnvConfig => {
     STRIPE: {
       STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY as string,
       STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET as string,
+    },
+    BKASH: {
+      BASE_URL: process.env.BKASH_BASE_URL?.trim() || undefined,
+      APP_KEY: process.env.BKASH_APP_KEY?.trim() || undefined,
+      APP_SECRET: process.env.BKASH_APP_SECRET?.trim() || undefined,
+      USERNAME: process.env.BKASH_USERNAME?.trim() || undefined,
+      PASSWORD: process.env.BKASH_PASSWORD?.trim() || undefined,
+      WEBHOOK_SECRET: process.env.BKASH_WEBHOOK_SECRET?.trim() || undefined,
+      SANDBOX_MODE:
+        process.env.BKASH_SANDBOX_MODE?.trim().toLowerCase() === "true",
+    },
+    AAMARPAY: {
+      BASE_URL: (process.env.AAMARPAY_BASE_URL ?? process.env.Base_URL)?.trim() || undefined,
+      STORE_ID: (process.env.AAMARPAY_STORE_ID ?? process.env.Store_ID)?.trim() || undefined,
+      SIGNATURE_KEY: (process.env.AAMARPAY_SIGNATURE_KEY ?? process.env.Signature_Key)?.trim() || undefined,
     },
     SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string,
     SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD as string,

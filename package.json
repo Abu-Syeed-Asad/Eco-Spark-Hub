@@ -11,6 +11,7 @@
     "migrate:status": "prisma migrate status",
     "test:neon": "node scripts/check-neon.mjs",
     "test:post-notifications": "tsx --test tests/post-notification.test.ts",
+    "test:wallet": "tsx --test tests/wallet-money.test.ts tests/wallet-service.test.ts",
     "test:comments": "tsx --test tests/comment.test.ts",
     "test:notifications": "tsx --test tests/notification.test.ts",
     "test": "echo \"Error: no test specified\" && exit 1",

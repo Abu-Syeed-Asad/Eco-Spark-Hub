@@ -26,6 +26,9 @@ model User {
 
   financeLogs      FinanceLog[] @relation("UserFinanceLogs")
   ownedFinanceLogs FinanceLog[] @relation("OwnerFinanceLogs")
+  wallet           Wallet?
+  walletCashIns    WalletCashIn[]
+  cashOutRequests  CashOutRequest[]
 
   @@unique([email])
   @@map("user")
@@ -78,5 +81,4 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
-
 
