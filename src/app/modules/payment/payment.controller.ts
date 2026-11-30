@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Request, Response } from "express";
-import { catchAsync } from "../../shared/catchAsync";
-import { stripe } from "../../config/stripe.config";
-import { envVars } from "../../config/env.config";
-import { paymentService } from "./payment.service";
-import { sendRespose } from "../../shared/sendRequest";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { stripe } from "../../config/stripe.config.js";
+import { envVars } from "../../config/env.config.js";
+import { paymentService } from "./payment.service.js";
+import { sendRespose } from "../../shared/sendRequest.js";
 import status from "http-status";
-import type { IQueryParams } from "../../interface/queryBuilder.interface";
-import { walletService } from "../wallet/wallet.service";
+import type { IQueryParams } from "../../interface/queryBuilder.interface.js";
+import { walletService } from "../wallet/wallet.service.js";
 
 const handleStripeEvent = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;

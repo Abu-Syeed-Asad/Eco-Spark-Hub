@@ -1,10 +1,10 @@
 import type { Request, Response } from "express";
-import { postService } from "./post.service";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendRespose } from "../../shared/sendRequest";
+import { postService } from "./post.service.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendRespose } from "../../shared/sendRequest.js";
 import status from "http-status";
-import type { IQueryParams } from "../../interface/queryBuilder.interface";
-import type { POST_STATUS } from "../../../generated/prisma/enums";
+import type { IQueryParams } from "../../interface/queryBuilder.interface.js";
+import type { POST_STATUS } from "../../../generated/prisma/enums.js";
 const createPost = catchAsync(async (req: Request, res: Response) => {
   const payload = {
     ...req.body,

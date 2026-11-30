@@ -2,7 +2,7 @@ import type {
 
   POST_STATUS,
   POST_TYPE,
-} from "../../../generated/prisma/enums";
+} from "../../../generated/prisma/enums.js";
 
 export interface IPostInterface {
   title: string;

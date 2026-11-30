@@ -1,11 +1,11 @@
-import { notificationRouter } from "../modules/notification/notification.route";
+import { notificationRouter } from "../modules/notification/notification.route.js";
 import { Router } from "express";
-import { categoryRouter } from "../modules/category/category.route";
-import { postRouter } from "../modules/post/post.route";
-import { authRouter } from "../modules/auth/auth.route";
-import { commentRouter } from "../modules/comment/comment.route";
-import { paymentRoute } from "../modules/payment/payment.routes";
-import { walletRouter } from "../modules/wallet/wallet.route";
+import { categoryRouter } from "../modules/category/category.route.js";
+import { postRouter } from "../modules/post/post.route.js";
+import { authRouter } from "../modules/auth/auth.route.js";
+import { commentRouter } from "../modules/comment/comment.route.js";
+import { paymentRoute } from "../modules/payment/payment.routes.js";
+import { walletRouter } from "../modules/wallet/wallet.route.js";
 
 const router = Router();
 router.use("/notifications", notificationRouter);

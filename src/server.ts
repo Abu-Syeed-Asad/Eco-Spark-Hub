@@ -1,8 +1,8 @@
 import http from "http";
-import app from "./app";
-import { envVars } from "./app/config/env.config";
-import { prisma } from "./app/lib/prisma";
-import { initSocket } from "./app/socket/socket";
+import app from "./app.js";
+import { envVars } from "./app/config/env.config.js";
+import { prisma } from "./app/lib/prisma.js";
+import { initSocket } from "./app/socket/socket.js";
 const EcohubServer = async () => {
   try {
     const server = http.createServer(app);

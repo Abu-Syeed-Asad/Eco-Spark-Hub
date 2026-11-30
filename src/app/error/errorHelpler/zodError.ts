@@ -1,5 +1,5 @@
 import type z from "zod";
-import type { TErrorResponse, TErrorSources } from "../../interface/error.interface";
+import type { TErrorResponse, TErrorSources } from "../../interface/error.interface.js";
 import status from "http-status";
 
 export const handleZodError = (err:z.ZodError):TErrorResponse => {

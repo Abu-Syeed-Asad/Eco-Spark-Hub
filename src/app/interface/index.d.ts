@@ -1,4 +1,4 @@
-import type { IRequestUser } from "./IrequestUser.interface";
+import type { IRequestUser } from "./IrequestUser.interface.js";
 
 
 declare global {

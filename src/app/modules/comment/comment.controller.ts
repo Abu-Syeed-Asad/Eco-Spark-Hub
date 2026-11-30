@@ -1,7 +1,7 @@
-import { catchAsync } from "../../shared/catchAsync";
-import { commentService } from "./comment.service";
-import { sendRespose } from "../../shared/sendRequest";
-import { commentIdSchema, commentQuerySchema, createCommentSchema, updateCommentSchema } from "./comment.validation";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { commentService } from "./comment.service.js";
+import { sendRespose } from "../../shared/sendRequest.js";
+import { commentIdSchema, commentQuerySchema, createCommentSchema, updateCommentSchema } from "./comment.validation.js";
 const createComment = catchAsync(async (req, res) => {
   const payload = createCommentSchema.parse(req.body);
   const data = await commentService.commentCreate({ ...payload, userId: req.user.userId });

@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { categoryController } from "./category.controller";
-import { createCategoryZodSchema, updateCategoryZodSchema } from "./category.zodSchema";
-import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation";
-import { checkAuth } from "../../middleware/checkAuth";
-import { ROLE } from "../../../generated/prisma/enums";
+import { categoryController } from "./category.controller.js";
+import { createCategoryZodSchema, updateCategoryZodSchema } from "./category.zodSchema.js";
+import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation.js";
+import { checkAuth } from "../../middleware/checkAuth.js";
+import { ROLE } from "../../../generated/prisma/enums.js";
 const router = Router()
 
 router.post(

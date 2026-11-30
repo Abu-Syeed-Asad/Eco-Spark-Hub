@@ -1,4 +1,4 @@
-import type { ROLE, USER_STATUS } from "../../../generated/prisma/enums";
+import type { ROLE, USER_STATUS } from "../../../generated/prisma/enums.js";
 
 export interface IRegister {
   name: string;

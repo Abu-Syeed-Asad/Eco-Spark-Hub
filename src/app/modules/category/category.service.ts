@@ -1,7 +1,7 @@
 import status from "http-status";
-import { prisma } from "../../lib/prisma"
-import type { Icategory } from "./category.interface"
-import { AppError } from "../../error/errorHelpler/AppError";
+import { prisma } from "../../lib/prisma.js"
+import type { Icategory } from "./category.interface.js"
+import { AppError } from "../../error/errorHelpler/AppError.js";
 
 
 const createCategory = async (payload:Icategory) => {

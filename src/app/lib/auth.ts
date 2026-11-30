@@ -1,12 +1,12 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { ROLE, USER_STATUS } from "../../generated/prisma/client";
-import { envVars } from "../config/env.config";
-import { prisma } from "./prisma";
+import { ROLE, USER_STATUS } from "../../generated/prisma/client.js";
+import { envVars } from "../config/env.config.js";
+import { prisma } from "./prisma.js";
 import { bearer, emailOTP } from "better-auth/plugins";
-import { AppError } from "../error/errorHelpler/AppError";
+import { AppError } from "../error/errorHelpler/AppError.js";
 import status from "http-status";
-import { sendEmail } from "../utils/emailSend";
+import { sendEmail } from "../utils/emailSend.js";
 
 export const auth = betterAuth({
   baseURL: envVars.BETTER_AUTH_URL,

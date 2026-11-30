@@ -1,13 +1,13 @@
 import type { Request, Response } from "express";
-import { catchAsync } from "../../shared/catchAsync";
-import { authService } from "./auth.service";
-import { sendRespose } from "../../shared/sendRequest";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { authService } from "./auth.service.js";
+import { sendRespose } from "../../shared/sendRequest.js";
 import status from "http-status";
-import { tokenUtils } from "../../utils/token.utils";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { cookieUtils } from "../../utils/cookie.util";
-import { envVars } from "../../config/env.config";
-import { auth } from "../../lib/auth";
+import { tokenUtils } from "../../utils/token.utils.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { cookieUtils } from "../../utils/cookie.util.js";
+import { envVars } from "../../config/env.config.js";
+import { auth } from "../../lib/auth.js";
 
 const userRegistation = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;

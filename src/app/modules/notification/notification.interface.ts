@@ -1,4 +1,4 @@
-import type { NOTIFICATION_TYPE } from "../../../generated/prisma/client";
+import type { NOTIFICATION_TYPE } from "../../../generated/prisma/client.js";
 
 export interface CreateNotificationPayload {
   recipientId: string;

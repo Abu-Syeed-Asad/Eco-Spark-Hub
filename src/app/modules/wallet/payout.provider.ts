@@ -1,7 +1,7 @@
 import status from "http-status";
-import { envVars } from "../../config/env.config";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { formatPoisha } from "./wallet.money";
+import { envVars } from "../../config/env.config.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { formatPoisha } from "./wallet.money.js";
 
 export interface PayoutSubmission {
   requestId: string;

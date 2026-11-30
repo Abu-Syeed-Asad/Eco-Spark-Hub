@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { AppError } from "../error/errorHelpler/AppError";
+import { AppError } from "../error/errorHelpler/AppError.js";
 import status from "http-status";
 
 dotenv.config();

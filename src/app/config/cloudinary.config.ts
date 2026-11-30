@@ -1,6 +1,6 @@
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
-import { envVars } from "./env.config";
-import { AppError } from "../error/errorHelpler/AppError";
+import { envVars } from "./env.config.js";
+import { AppError } from "../error/errorHelpler/AppError.js";
 import status from "http-status";
 
 cloudinary.config({

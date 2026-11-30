@@ -1,5 +1,5 @@
 import status from "http-status";
-import { AppError } from "../../error/errorHelpler/AppError";
+import { AppError } from "../../error/errorHelpler/AppError.js";
 
 export const BDT_CURRENCY = "BDT";
 export const BASIS_POINTS = 10_000n;

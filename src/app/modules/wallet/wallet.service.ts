@@ -5,28 +5,28 @@ import {
   randomBytes,
 } from "node:crypto";
 import status from "http-status";
-import { prisma } from "../../lib/prisma";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { envVars } from "../../config/env.config";
-import { stripe } from "../../config/stripe.config";
+import { prisma } from "../../lib/prisma.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { envVars } from "../../config/env.config.js";
+import { stripe } from "../../config/stripe.config.js";
 import {
   CashOutStatus,
   CompanyAccountTransactionType,
   WalletCashInStatus,
   WalletTransactionStatus,
   WalletTransactionType,
-} from "../../../generated/prisma/enums";
-import type { Prisma } from "../../../generated/prisma/client";
+} from "../../../generated/prisma/enums.js";
+import type { Prisma } from "../../../generated/prisma/client.js";
 import type Stripe from "stripe";
-import type { IRequestUser } from "../../interface/IrequestUser.interface";
+import type { IRequestUser } from "../../interface/IrequestUser.interface.js";
 import {
   calculateCommission,
   formatPoisha,
   parseBdtToPoisha,
   parseCommissionRateToBps,
-} from "./wallet.money";
-import { payoutProvider, PayoutProviderError } from "./payout.provider";
-import { normalizeBdMobileNumber } from "./wallet.zodSchema";
+} from "./wallet.money.js";
+import { payoutProvider, PayoutProviderError } from "./payout.provider.js";
+import { normalizeBdMobileNumber } from "./wallet.zodSchema.js";
 
 const CASHOUT_MIN_DEFAULT = 10_000n;
 const CASHOUT_MAX_DEFAULT = 100_000_000n;

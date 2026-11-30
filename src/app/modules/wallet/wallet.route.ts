@@ -1,13 +1,13 @@
 import { Router } from "express";
-import { ROLE } from "../../../generated/prisma/enums";
-import { checkAuth } from "../../middleware/checkAuth";
-import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation";
-import { walletController } from "./wallet.controller";
+import { ROLE } from "../../../generated/prisma/enums.js";
+import { checkAuth } from "../../middleware/checkAuth.js";
+import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation.js";
+import { walletController } from "./wallet.controller.js";
 import {
   cashInSchema,
   cashOutSchema,
   commissionSettingsSchema,
-} from "./wallet.zodSchema";
+} from "./wallet.zodSchema.js";
 import { z } from "zod";
 
 const router = Router();

@@ -1,4 +1,4 @@
-import type { ROLE } from "../../generated/prisma/enums";
+import type { ROLE } from "../../generated/prisma/enums.js";
 
 export interface IRequestUser {
   email: string;

@@ -1,12 +1,12 @@
-import { NotificationService } from "../notification/notification.service";
-import { NOTIFICATION_TYPE, USER_STATUS } from "../../../generated/prisma/enums";
+import { NotificationService } from "../notification/notification.service.js";
+import { NOTIFICATION_TYPE, USER_STATUS } from "../../../generated/prisma/enums.js";
 import status from "http-status";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { prisma } from "../../lib/prisma";
-import type { IIUpdatePostInterface, IPostInterface } from "./post.interface";
-import { postUpdateSchema } from "./post.zodvalidation";
-import type { IQueryParams } from "../../interface/queryBuilder.interface";
-import { QueryBuilder } from "../../utils/QueryBuilder";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { prisma } from "../../lib/prisma.js";
+import type { IIUpdatePostInterface, IPostInterface } from "./post.interface.js";
+import { postUpdateSchema } from "./post.zodvalidation.js";
+import type { IQueryParams } from "../../interface/queryBuilder.interface.js";
+import { QueryBuilder } from "../../utils/QueryBuilder.js";
 import {
   POST_STATUS,
   POST_TYPE,
@@ -14,13 +14,13 @@ import {
   STRIPE_PAYMENT_STATUS,
   type Post,
   type Prisma,
-} from "../../../generated/prisma/client";
-import { postFilterableFields, postSearchableFields } from "./post.constrain";
-import type { IRequestUser } from "../../interface/IrequestUser.interface";
-import { stripe } from "../../config/stripe.config";
-import { envVars } from "../../config/env.config";
+} from "../../../generated/prisma/client.js";
+import { postFilterableFields, postSearchableFields } from "./post.constrain.js";
+import type { IRequestUser } from "../../interface/IrequestUser.interface.js";
+import { stripe } from "../../config/stripe.config.js";
+import { envVars } from "../../config/env.config.js";
 import { randomUUID } from "crypto";
-import { walletService } from "../wallet/wallet.service";
+import { walletService } from "../wallet/wallet.service.js";
 
 const createPost = async (payload: IPostInterface, user: IRequestUser) => {
   const { post, notifications } = await prisma.$transaction(async tx => {

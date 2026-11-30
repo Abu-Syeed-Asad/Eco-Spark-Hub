@@ -8,7 +8,7 @@ import type {
   PrismaNumberFilter,
   PrismaStringFilter,
   PrismaWhereConditions,
-} from "../interface/queryBuilder.interface";
+} from "../interface/queryBuilder.interface.js";
 
 export class QueryBuilder<
   T,

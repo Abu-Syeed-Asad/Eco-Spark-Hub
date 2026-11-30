@@ -1,8 +1,8 @@
-import type { Prisma } from "../../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
-import { getIO } from "../../socket/socket";
-import { AppError } from "../../error/errorHelpler/AppError";
-import type { CreateNotificationPayload } from "./notification.interface";
+import type { Prisma } from "../../../generated/prisma/client.js";
+import { prisma } from "../../lib/prisma.js";
+import { getIO } from "../../socket/socket.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import type { CreateNotificationPayload } from "./notification.interface.js";
 const sender = { select: { id: true, name: true, image: true } };
 const persistNotification = async (payload: CreateNotificationPayload, db: Prisma.TransactionClient = prisma) => {
   if (payload.senderId === payload.recipientId) return null;

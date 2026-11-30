@@ -1,10 +1,10 @@
 import status from "http-status";
-import { AppError } from "../../error/errorHelpler/AppError";
-import type { IRequestUser } from "../../interface/IrequestUser.interface";
-import { prisma } from "../../lib/prisma";
-import type { IComment, IupdateComment } from "./comment.interface";
-import { NOTIFICATION_TYPE, POST_STATUS, ROLE, VoteType } from "../../../generated/prisma/enums";
-import { NotificationService } from "../notification/notification.service";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import type { IRequestUser } from "../../interface/IrequestUser.interface.js";
+import { prisma } from "../../lib/prisma.js";
+import type { IComment, IupdateComment } from "./comment.interface.js";
+import { NOTIFICATION_TYPE, POST_STATUS, ROLE, VoteType } from "../../../generated/prisma/enums.js";
+import { NotificationService } from "../notification/notification.service.js";
 const author = { select: { id: true, name: true, image: true, role: true } };
 
 const commentCreate = async (payload: IComment) => {

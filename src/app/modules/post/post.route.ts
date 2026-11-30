@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { postController } from "./post.controller";
-import { checkAuth } from "../../middleware/checkAuth";
-import { ROLE } from "../../../generated/prisma/enums";
-import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation";
-import { postSchema } from "./post.zodvalidation";
-import { MulterUpload } from "../../config/multer.config";
+import { postController } from "./post.controller.js";
+import { checkAuth } from "../../middleware/checkAuth.js";
+import { ROLE } from "../../../generated/prisma/enums.js";
+import { zodSchemaRequestValidation } from "../../middleware/RequestZodvalidation.js";
+import { postSchema } from "./post.zodvalidation.js";
+import { MulterUpload } from "../../config/multer.config.js";
 
 const router = Router();
 

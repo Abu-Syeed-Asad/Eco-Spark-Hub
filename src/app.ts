@@ -6,13 +6,13 @@ import express, {
 import path from "path";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import { index_Router } from "./app/routes";
-import { globalsErrorHandler } from "./app/error/globalErrorHandler";
-import { notFound } from "./app/middleware/notFount";
+import { index_Router } from "./app/routes/index.js";
+import { globalsErrorHandler } from "./app/error/globalErrorHandler.js";
+import { notFound } from "./app/middleware/notFount.js";
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./app/lib/auth";
-import { envVars } from "./app/config/env.config";
-import { paymentController } from "./app/modules/payment/payment.controller";
+import { auth } from "./app/lib/auth.js";
+import { envVars } from "./app/config/env.config.js";
+import { paymentController } from "./app/modules/payment/payment.controller.js";
 
 
 

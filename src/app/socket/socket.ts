@@ -1,8 +1,8 @@
 import { Server } from "socket.io";
 import type { Server as HTTPServer } from "http";
-import { prisma } from "../lib/prisma";
-import { envVars } from "../config/env.config";
-import { USER_STATUS } from "../../generated/prisma/enums";
+import { prisma } from "../lib/prisma.js";
+import { envVars } from "../config/env.config.js";
+import { USER_STATUS } from "../../generated/prisma/enums.js";
 let io: Server | undefined;
 export const initSocket = (server: HTTPServer) => {
   io = new Server(server, { cors: { origin: envVars.FRONTEND_URL, credentials: true } });

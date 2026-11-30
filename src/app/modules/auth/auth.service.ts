@@ -1,21 +1,21 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import status from "http-status";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { auth } from "../../lib/auth";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { auth } from "../../lib/auth.js";
 import type {
   IChangePassword,
   IAdminUserUpdatePayload,
   ILogin,
   IRegister,
   IUserUpdatePayload,
-} from "./auth.interface";
-import { prisma } from "../../lib/prisma";
-import { tokenUtils } from "../../utils/token.utils";
-import type { IRequestUser } from "../../interface/IrequestUser.interface";
-import { FINANCE_SOURCE, USER_STATUS } from "../../../generated/prisma/enums";
-import { jwtUtils } from "../../utils/jwt";
-import { envVars } from "../../config/env.config";
+} from "./auth.interface.js";
+import { prisma } from "../../lib/prisma.js";
+import { tokenUtils } from "../../utils/token.utils.js";
+import type { IRequestUser } from "../../interface/IrequestUser.interface.js";
+import { FINANCE_SOURCE, USER_STATUS } from "../../../generated/prisma/enums.js";
+import { jwtUtils } from "../../utils/jwt.js";
+import { envVars } from "../../config/env.config.js";
 
 const userRegistation = async (payload: IRegister) => {
   const data = await auth.api.signUpEmail({

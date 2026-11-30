@@ -1,10 +1,10 @@
 
 import type { Request, Response } from "express";
-import { categoryService } from "./category.service";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendRespose } from "../../shared/sendRequest";
+import { categoryService } from "./category.service.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendRespose } from "../../shared/sendRequest.js";
 import status from "http-status";
-import { AppError } from "../../error/errorHelpler/AppError";
+import { AppError } from "../../error/errorHelpler/AppError.js";
 
 const createCategory = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;

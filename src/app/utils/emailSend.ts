@@ -1,10 +1,10 @@
 import nodemailer from "nodemailer";
 import ejs from "ejs";
-import { envVars } from "../config/env.config";
+import { envVars } from "../config/env.config.js";
 import path from "node:path";
-import type { sendEmailOption } from "../interface/nodeMailer.interface";
+import type { sendEmailOption } from "../interface/nodeMailer.interface.js";
 import status from "http-status";
-import { AppError } from "../error/errorHelpler/AppError";
+import { AppError } from "../error/errorHelpler/AppError.js";
 
 const smtpPort = Number(envVars.EMAIL_SENDER.SMTP_PORT);
 

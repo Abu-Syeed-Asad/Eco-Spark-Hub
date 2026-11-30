@@ -1,11 +1,11 @@
 import type { Request, Response } from "express";
 import status from "http-status";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendRespose } from "../../shared/sendRequest";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { envVars } from "../../config/env.config";
-import { parseBdtToPoisha } from "./wallet.money";
-import { walletService } from "./wallet.service";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendRespose } from "../../shared/sendRequest.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { envVars } from "../../config/env.config.js";
+import { parseBdtToPoisha } from "./wallet.money.js";
+import { walletService } from "./wallet.service.js";
 
 const getPage = (value: unknown, fallback: number) => {
   if (value === undefined) return fallback;

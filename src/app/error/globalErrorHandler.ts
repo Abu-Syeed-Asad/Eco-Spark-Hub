@@ -2,10 +2,10 @@
 import { status } from 'http-status';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type {  NextFunction, Request, Response } from "express";
-import { envVars } from "../config/env.config";
-import { AppError } from "./errorHelpler/AppError";
-import type { TErrorResponse, TErrorSources } from "../interface/error.interface";
-import { handleZodError } from "./errorHelpler/zodError";
+import { envVars } from "../config/env.config.js";
+import { AppError } from "./errorHelpler/AppError.js";
+import type { TErrorResponse, TErrorSources } from "../interface/error.interface.js";
+import { handleZodError } from "./errorHelpler/zodError.js";
 import z from 'zod';
 
 export const globalsErrorHandler = async(err:any,req:Request,res:Response,next:NextFunction) => {

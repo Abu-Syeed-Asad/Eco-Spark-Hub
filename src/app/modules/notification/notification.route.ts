@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { checkAuth } from "../../middleware/checkAuth";
-import { catchAsync } from "../../shared/catchAsync";
-import { sendRespose } from "../../shared/sendRequest";
-import { AppError } from "../../error/errorHelpler/AppError";
-import { NotificationService } from "./notification.service";
+import { checkAuth } from "../../middleware/checkAuth.js";
+import { catchAsync } from "../../shared/catchAsync.js";
+import { sendRespose } from "../../shared/sendRequest.js";
+import { AppError } from "../../error/errorHelpler/AppError.js";
+import { NotificationService } from "./notification.service.js";
 export const notificationRouter: Router = Router();
 notificationRouter.use(checkAuth());
 notificationRouter.get("/", catchAsync(async (req, res) => {

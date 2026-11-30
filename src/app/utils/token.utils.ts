@@ -1,8 +1,8 @@
-import { jwtUtils } from "./jwt";
-import { envVars } from "../config/env.config";
+import { jwtUtils } from "./jwt.js";
+import { envVars } from "../config/env.config.js";
 import type { JwtPayload } from "jsonwebtoken";
 import type { Response } from "express";
-import { cookieUtils } from "./cookie.util";
+import { cookieUtils } from "./cookie.util.js";
 
 const getAccessToken = (payload: JwtPayload) => {
   const createAccessToken = jwtUtils.createToken(

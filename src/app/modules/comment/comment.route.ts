@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { commentController } from "./comment.controller";
-import { checkAuth } from "../../middleware/checkAuth";
+import { commentController } from "./comment.controller.js";
+import { checkAuth } from "../../middleware/checkAuth.js";
 
 const router = Router();
 
