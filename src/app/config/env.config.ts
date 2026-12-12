@@ -153,6 +153,7 @@ export const envVars = loadEnvVariables();
 
 const DEFAULT_CLIENT_ORIGINS = [
   "http://localhost:3000",
+  "https://eco-spark-hub-client-main.vercel.app",
   "https://eco-spark-hub-client-tzpy.vercel.app",
   "https://eco-spark-hub-client-tzpy-git-main-my-team-13d8.vercel.app",
   "https://eco-spark-hub-client-rose.vercel.app",
