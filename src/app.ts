@@ -11,7 +11,7 @@ import { globalsErrorHandler } from "./app/error/globalErrorHandler.js";
 import { notFound } from "./app/middleware/notFount.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./app/lib/auth.js";
-import { envVars } from "./app/config/env.config.js";
+import { envVars, getAllowedOrigins } from "./app/config/env.config.js";
 import { paymentController } from "./app/modules/payment/payment.controller.js";
 
 
@@ -19,7 +19,7 @@ import { paymentController } from "./app/modules/payment/payment.controller.js";
 const app: Application = express();
 app.set("view engine", "ejs");
 app.set("views", path.resolve(process.cwd(), `src/app/templates`));
-app.use(cors({ origin: envVars.FRONTEND_URL, credentials: true }));
+app.use(cors({ origin: getAllowedOrigins(), credentials: true }));
 app.use(cookieParser());
 
 app.post(

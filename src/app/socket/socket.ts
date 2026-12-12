@@ -1,11 +1,11 @@
 import { Server } from "socket.io";
 import type { Server as HTTPServer } from "http";
 import { prisma } from "../lib/prisma.js";
-import { envVars } from "../config/env.config.js";
+import { getAllowedOrigins } from "../config/env.config.js";
 import { USER_STATUS } from "../../generated/prisma/enums.js";
 let io: Server | undefined;
 export const initSocket = (server: HTTPServer) => {
-  io = new Server(server, { cors: { origin: envVars.FRONTEND_URL, credentials: true } });
+  io = new Server(server, { cors: { origin: getAllowedOrigins(), credentials: true } });
   io.use(async (socket, next) => {
     try {
       const value = socket.handshake.headers.cookie?.split(";").map(v => v.trim()).find(v => v.startsWith("session_token="))?.slice(14);

@@ -150,3 +150,18 @@ const loadEnvVariables = (): EnvConfig => {
 };
 
 export const envVars = loadEnvVariables();
+
+const DEFAULT_CLIENT_ORIGINS = [
+  "http://localhost:3000",
+  "https://eco-spark-hub-client-tzpy.vercel.app",
+  "https://eco-spark-hub-client-tzpy-git-main-my-team-13d8.vercel.app",
+  "https://eco-spark-hub-client-rose.vercel.app",
+];
+
+/** Returns normalized, deduplicated frontend origins allowed for CORS and Better Auth. */
+export const getAllowedOrigins = (): string[] => {
+  const configured = envVars.FRONTEND_URL.split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  return Array.from(new Set([...configured, ...DEFAULT_CLIENT_ORIGINS]));
+};

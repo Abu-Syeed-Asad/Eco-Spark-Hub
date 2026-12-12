@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { ROLE, USER_STATUS } from "../../generated/prisma/client.js";
-import { envVars } from "../config/env.config.js";
+import { envVars, getAllowedOrigins } from "../config/env.config.js";
 import { prisma } from "./prisma.js";
 import { bearer, emailOTP } from "better-auth/plugins";
 import { AppError } from "../error/errorHelpler/AppError.js";
@@ -186,7 +186,7 @@ export const auth = betterAuth({
 
   trustedOrigins: [
     envVars.BETTER_AUTH_URL || "http://localhost:5000",
-    envVars.FRONTEND_URL,
+    ...getAllowedOrigins(),
   ],
   redirectURLs: {
     signIn: `${envVars.BETTER_AUTH_URL}/api/v1/auth/google/success`,
